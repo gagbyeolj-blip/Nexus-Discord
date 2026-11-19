@@ -1,0 +1,23 @@
+{
+  "discordTokenFile": "C:\\NexusSecrets\\discord-bot.token",
+  "guildId": "000000000000000000",
+  "channelIds": [
+    "000000000000000000"
+  ],
+  "allowedRoleIds": [
+    "000000000000000000"
+  ],
+  "adminRoleIds": [
+    "000000000000000000"
+  ],
+  "alertChannelId": null,
+  "serverId": "paper-main",
+  "api": {
+    "port": 47651,
+    "tokenFile": "C:\\NexusSecrets\\whitelist-api.token"
+  },
+  "databaseFile": "C:\\NexusBotData\\whitelist-bot.db",
+  "catchUpMinutes": 10,
+  "userCooldownSeconds": 10,
+  "pollTimeoutSeconds": 300
+}

@@ -1,0 +1,12 @@
+node_modules/
+# secrets and per-machine settings — never commit
+config.json
+*.token
+secrets/
+.env
+# runtime data (nickname ↔ Discord user links) — per machine, contains Discord IDs/names
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
