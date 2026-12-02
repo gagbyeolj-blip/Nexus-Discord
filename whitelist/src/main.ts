@@ -7,6 +7,7 @@ import { AdminCommands } from "./adminCommands.ts";
 import { createLogger } from "./logger.ts";
 import { attach, createClient, sendAlert } from "./discord.ts";
 import { acquireInstanceLock, EXIT_ALREADY_RUNNING, lockKeys } from "./instanceLock.ts";
+import { watchStdinShutdown } from "./stdinControl.ts";
 
 // Entry point: node src/main.ts   (config path: WHITELIST_BOT_CONFIG, default ./config.json)
 
@@ -91,6 +92,8 @@ const stop = (signal: string) => {
 };
 process.on("SIGINT", () => stop("SIGINT"));
 process.on("SIGTERM", () => stop("SIGTERM"));
+// Windows process managers cannot send signals: a "shutdown" line on stdin takes the same path (src/stdinControl.ts).
+watchStdinShutdown(process.stdin, () => stop("STDIN"), logger);
 process.on("unhandledRejection", (e) => logger.error("unhandled rejection", { error: String((e as Error)?.message ?? e) }));
 
 try {

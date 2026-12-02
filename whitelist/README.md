@@ -62,6 +62,7 @@ npm start
 - 슬래시 명령은 3초 안에 응답해야 하므로, 봇은 Discord REST 연결을 열어 두고 15초마다 가벼운 조회(`GET /gateway`)로 유지합니다. 실패하면 `discord REST keep-warm failed` 로그가 남습니다.
 - **한 PC에서 같은 길드·같은 연결 DB로는 봇이 하나만 실행됩니다.** 이미 실행 중이면 새 프로세스는 `another whitelist bot is already running` 로그를 남기고 종료 코드 5로 끝납니다. 잠금은 로컬 named pipe라 프로세스가 어떻게 끝나든 OS가 풀어 줍니다(남는 잠금 파일 없음).
 - 종료 코드: 2 설정 오류, 3 Discord 로그인 실패, 4 연결 DB 열기 실패, 5 이미 실행 중. 0은 정상 정지(Ctrl+C·SIGTERM)입니다.
+- **stdin 정상 종료:** stdin으로 한 줄 `shutdown`을 받으면 Ctrl+C·SIGTERM과 같은 경로로 정상 종료합니다(종료 코드 0). Windows에서 신호를 보낼 수 없는 프로세스 관리자(Server-Nexus Supervisor의 서비스 `bot.whitelist`)용입니다. 다른 줄은 무시하고(내용은 로그에 남기지 않음), stdin이 닫히거나 오류가 나도 봇은 계속 실행합니다(`src/stdinControl.ts`).
 
 ## 4. 동작
 
